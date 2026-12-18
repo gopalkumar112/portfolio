@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gopal Kumar Saw, developer and community organizer</title>
+<meta name="claude:search" content="Personal portfolio of Gopal Kumar Saw, a computer science student. It shows a flippable event badge, an interactive asset lifecycle project, experience, skills and contact links on a colorful animated background.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0ff;--ink:#17153b;--card:#ffffffcc;--blue:#3d2bff;--pink:#ff5d8f;--sun:#ffb627;--mint:#17c9a4;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100e2b;--ink:#eeedff;--card:#1d1a45cc;--blue:#9c92ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#100e2b;--ink:#eeedff;--card:#1d1a45cc;--blue:#9c92ff;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(3.2rem,11vw,7rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;width:45vmax;height:45vmax;border-radius:50%;filter:blur(90px);opacity:.18;animation:drift 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--blue);top:-15%;left:-10%}
+.bg i:nth-child(2){background:var(--pink);top:25%;right:-20%;animation-delay:-5s}
+.bg i:nth-child(3){background:var(--sun);bottom:-20%;left:15%;animation-delay:-9s}
+.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(color-mix(in srgb,var(--ink) 22%,transparent) 1px,transparent 1.5px) 0 0/26px 26px;-webkit-mask:radial-gradient(260px at var(--x,70%) var(--y,30%),#000,transparent);mask:radial-gradient(260px at var(--x,70%) var(--y,30%),#000,transparent)}
+@keyframes drift{to{transform:translate(12vw,10vh) scale(1.25)}}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;padding:.7rem}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:.3rem .85rem;border-radius:99px;background:var(--card);backdrop-filter:blur(10px);transition:.25s}
+nav a:hover,nav a.on{background:var(--ink);color:var(--bg)}
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0);height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));z-index:9}
+.demo{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);margin-top:1.5rem;padding-top:1.2rem}
+.demo label{display:block;margin-bottom:.4rem}
+.demo ol{margin:.5rem 0;padding-left:1.3rem}
+.filters{margin-bottom:1rem}.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{max-width:1050px;margin:auto;padding:0 1.25rem}
+section{padding:4rem 0}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center;min-height:80vh}
+h1 span{display:block;width:max-content;max-width:100%;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+h1 span+span{animation-delay:.12s}h1 span+span+span{animation-delay:.24s;background:linear-gradient(90deg,var(--blue),var(--pink),var(--sun),var(--blue));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .8s .24s both,flow 7s linear infinite}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(4deg)}}
+@keyframes flow{to{background-position:300%}}
+.lead{max-width:33rem;margin:1.5rem 0}
+.btn{display:inline-block;font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:99px;padding:.7rem 1.4rem;background:var(--card);color:var(--ink);cursor:pointer;margin:0 .6rem .7rem 0;box-shadow:4px 4px 0 var(--ink);transition:.2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.hang{justify-self:center;transform-origin:top center;animation:swing 4.5s ease-in-out infinite;text-align:center}
+.strap{width:26px;height:90px;margin:auto;background:repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--sun) 8px 16px)}
+@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.badge{width:260px;height:340px;border:0;background:none;color:#fff;cursor:pointer;perspective:900px;font:inherit}
+.flip{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.badge[aria-pressed=true] .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:1.3rem;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(150deg,#3d2bff,#9b2fd0 60%,#e0386f);box-shadow:0 25px 50px #17153b55}
+.face b{font:800 1.7rem/1.1 'Bricolage Grotesque',system-ui,sans-serif}
+.avatar{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:#ffb627;color:#17153b;font:800 2.6rem 'Bricolage Grotesque',system-ui}
+.back{transform:rotateY(180deg)}
+.marquee{overflow:hidden;background:var(--ink);color:var(--bg);padding:.8rem 0;white-space:nowrap;font:600 1.4rem 'Bricolage Grotesque',system-ui}
+.marquee div{display:inline-block;animation:run 22s linear infinite}
+.marquee span{margin:0 1.4rem}
+@keyframes run{to{transform:translateX(-50%)}}
+.card{background:var(--card);backdrop-filter:blur(14px);border-radius:24px;padding:clamp(1.2rem,4vw,2.2rem);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.5rem 0 1rem;position:relative}
+.stages button{font:600 .95rem Figtree,system-ui;padding:.8rem .2rem;border-radius:14px;border:2px solid var(--blue);background:none;color:var(--ink);cursor:pointer;transition:.3s}
+.stages button[aria-pressed=true]{background:#3d2bff;color:#fff;transform:translateY(-6px) scale(1.04)}
+.bar{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--mint),var(--sun),var(--pink));width:25%;transition:width .6s cubic-bezier(.3,1.5,.5,1)}
+#info{min-height:4.8rem;margin:1rem 0}
+.tags span{display:inline-block;padding:.25rem .8rem;margin:.25rem;border-radius:99px;background:color-mix(in srgb,var(--blue) 14%,transparent);font-weight:600;transition:.3s cubic-bezier(.3,2,.5,1)}
+.tags span:hover{background:var(--sun);color:#17153b;transform:translateY(-3px)}
+.tags span[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.grid .card{transition:transform .25s,box-shadow .25s;--c:var(--pink)}
+.grid .card:hover{transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-6px);box-shadow:0 14px 0 -4px var(--c)}
+.grid h3{font-size:1.45rem;margin-bottom:.3rem}
+small{display:block;font-weight:600;margin-bottom:.6rem}
+ul{padding-left:1.1rem}
+footer{text-align:center;padding:4rem 1.25rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.stages{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div><div class="progress" aria-hidden="true"></div>
+<nav><a href="#project">Project</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<main>
+<section class="hero">
+<div>
+<h1><span>Gopal</span><span>Kumar</span><span>Saw</span></h1>
+<p class="lead">I’m a Computer Science undergraduate in Ranchi who builds full-stack software and brings developer communities together.</p>
+<a class="btn" href="#project">See my project</a><a class="btn" href="#contact">Get in touch</a>
+</div>
+<div class="hang"><div class="strap"></div>
+<button class="badge" aria-pressed="false" aria-label="Flip the event badge">
+<span class="flip">
+<span class="face"><span class="avatar">GS</span><b>Gopal Kumar Saw</b><span>Developer and organizer</span><span>Tap to flip</span></span>
+<span class="face back"><b>CGPA 8.29</b><span>B.Tech CSE, Amity University Ranchi</span><b>Lead Organizer</b><span>Amiphoria 2025</span></span>
+</span></button></div>
+</section>
+</main>
+<div class="marquee" aria-hidden="true"><div id="run"><span>C++</span><span>✦</span><span>Java</span><span>✦</span><span>Python</span><span>✦</span><span>JavaScript</span><span>✦</span><span>React</span><span>✦</span><span>FastAPI</span><span>✦</span><span>PostgreSQL</span><span>✦</span><span>Docker</span><span>✦</span></div></div>
+<main>
+<section id="project">
+<h2>Asset Lifecycle Management Platform</h2>
+<div class="card">
+<p>A full-stack asset tracker that models the IT asset lifecycle as a state machine, with role-based access control and JWT authentication. Pick a stage to explore it.</p>
+<div class="stages"><button aria-pressed="true">Procurement</button><button aria-pressed="false">Deployment</button><button aria-pressed="false">Maintenance</button><button aria-pressed="false">Retirement</button></div>
+<div class="bar" id="bar"></div>
+<p id="info" aria-live="polite">Assets enter the system through QR-based registration.</p>
+<div class="tags"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker Compose</span></div>
+<p>It also tracks depreciation, keeps audit logs and reports underused assets on an analytics dashboard.</p>
+<div class="demo"><h3>Try it: move a sample laptop through its life</h3><p>A small illustration of the state machine, not the live app.</p>
+<p aria-live="polite">Current state: <b id="state">Procurement</b></p>
+<div id="checks" hidden><label><input type="checkbox"> Data sanitized</label><label><input type="checkbox"> Disposal certified</label></div>
+<button class="btn" id="next">Move to next stage</button><button class="btn" id="reset">Start over</button>
+<ol id="log" aria-label="Audit log"><li>Laptop registered by QR code</li></ol></div>
+</div>
+</section>
+<section id="experience">
+<h2>Experience</h2>
+<div class="grid">
+<article class="card"><h3>Community Manager</h3><small>Trikaya &amp; beetleX, remote, Mar to Dec 2025</small><p>Ran developer community engagement, coordinated technical events and awareness programs, and grew outreach across colleges.</p></article>
+<article class="card" style="--c:var(--sun)"><h3>Lead Organizer</h3><small>Amiphoria, Amity University, 2025</small><p>Led coordination and execution of one of the university’s largest annual events.</p></article>
+<article class="card" style="--c:var(--mint)"><h3>Event Co-Organizer</h3><small>Kalp Studio, remote</small><p>Planned and co-ran technical and community events, including participant engagement.</p></article>
+</div>
+<div class="card" style="margin-top:1.2rem"><h3>Highlights</h3><ul><li>Led Trikaya’s Hack2Hire initiatives across multiple colleges.</li><li>Led technical and community events across Jharkhand, with awareness talks and sessions.</li><li>Helped organize large university and community events.</li></ul></div>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<div class="filters"><button class="btn" data-f="" aria-pressed="true">All</button><button class="btn" data-f="l" aria-pressed="false">Languages</button><button class="btn" data-f="c" aria-pressed="false">Core and data</button><button class="btn" data-f="p" aria-pressed="false">People</button></div>
+<div class="tags" id="skillset"><span data-g="l">C/C++</span><span data-g="l">Java</span><span data-g="l">Python</span><span data-g="l">JavaScript</span><span data-g="c">MySQL</span><span data-g="c">DBMS</span><span data-g="c">OOP</span><span data-g="c">Operating systems</span><span data-g="c">Data structures</span><span data-g="c">Algorithms</span><span data-g="p">Leadership</span><span data-g="p">Problem solving</span><span data-g="p">Communication</span><span data-g="p">Teamwork</span><span data-g="p">Event management</span><span data-g="p">Quick learning</span></div>
+</section>
+<section id="education">
+<h2>Education</h2>
+<div class="grid">
+<article class="card"><h3>B.Tech, CSE</h3><small>Amity University Ranchi, expected 2027</small><p>CGPA 8.29</p></article>
+<article class="card" style="--c:var(--sun)"><h3>Class XII, Science</h3><small>Kendriya Vidyalaya, Namkum, 2022</small><p>80.6%</p></article>
+<article class="card" style="--c:var(--mint)"><h3>Class X</h3><small>L.A. Garden High School, 2020</small><p>86.6%</p></article>
+</div>
+</section>
+</main>
+<footer id="contact">
+<h2>Let’s build something</h2>
+<a class="btn" href="mailto:ggopalkumar7209@gmail.com">Email me</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://linkedin.com/in/gopal-kumar-saw-88aa59326" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/gopalkumar112" target="_blank" rel="noopener">GitHub</a>
+<p>ggopalkumar7209@gmail.com</p>
+</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+$('#run').innerHTML+=$('#run').innerHTML;
+const states=['Procurement','Deployment','Maintenance','Retirement','Disposed'],events=['Deployed and assigned by QR code','Sent for maintenance','Retirement started','Disposed with certificate'];
+let n=0;const boxes=[...$$('#checks input')];
+const draw=()=>{$('#state').textContent=states[n];$('#checks').hidden=n!==3;$('#next').disabled=n===4||(n===3&&!boxes.every(x=>x.checked));$('#next').style.opacity=$('#next').disabled?.45:1};
+$('#next').onclick=()=>{$('#log').insertAdjacentHTML('beforeend','<li>'+events[n]+'</li>');n++;draw()};
+$('#reset').onclick=()=>{n=0;boxes.forEach(x=>x.checked=false);$('#log').innerHTML='<li>Laptop registered by QR code</li>';draw()};
+boxes.forEach(x=>x.onchange=draw);
+$$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#skillset span').forEach(s=>s.hidden=!!b.dataset.f&&s.dataset.g!==b.dataset.f)});
+addEventListener('scroll',()=>{const h=document.documentElement;$('.progress').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%';let id='';$$('section[id],footer').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id});$$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))},{passive:true});
+addEventListener('pointermove',e=>{const s=$('.bg').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
+$('.badge').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+const info=['Assets enter the system through QR-based registration.','Assets are assigned by QR code, with access controlled by role.','Assets under service stay tracked, with audit logs and depreciation.','A compliance-driven flow requires data sanitization and disposal certification.'];
+$$('.stages button').forEach((b,i,all)=>b.onclick=()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bar').style.width=(i+1)*25+'%';$('#info').textContent=info[i]});
+$$('.grid .card').forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')});
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText('ggopalkumar7209@gmail.com');b.textContent='Email copied 🎉'}catch{b.textContent='Copy the address below'}};
+</script>
+</body>
+</html>
