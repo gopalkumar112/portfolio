@@ -74,7 +74,7 @@ A full-stack IT asset tracker that models the asset lifecycle as a **state machi
 
 - **Email:** [ggopalkumar7209@gmail.com](mailto:ggopalkumar7209@gmail.com)
 - **GitHub:** [github.com/gopalkumar112](https://github.com/gopalkumar112)
-- **LinkedIn:** [Add your LinkedIn URL here](#)
+- **LinkedIn:** [LinkedIn URL here](https://www.linkedin.com/in/gopal-kumar-saw-88aa59326/)
 - **Portfolio:** [gopalkumar112.github.io/portfolio](https://gopalkumar112.github.io/portfolio/)
 
 ---
